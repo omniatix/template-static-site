@@ -4,6 +4,7 @@ on:
   push:
     branches:
       - main
+  workflow_dispatch:
 
 env:
   REGISTRY: ghcr.io
@@ -94,7 +95,9 @@ jobs:
           kubectl rollout status deployment/web-${{ env.SITE_NAME }} -n ${{ env.NAMESPACE }}
 
       - name: Purge Cloudflare Cache
-        if: success() && secrets.CLOUDFLARE_ZONE_ID != ''
+        if: success() && env.HAS_CLOUDFLARE == 'true'
+        env:
+          HAS_CLOUDFLARE: ${{ secrets.CLOUDFLARE_ZONE_ID != '' }}
         run: |
           curl -X POST "https://api.cloudflare.com/client/v4/zones/${{ secrets.CLOUDFLARE_ZONE_ID }}/purge_cache" \
           -H "Authorization: Bearer ${{ secrets.CLOUDFLARE_API_TOKEN }}" \
@@ -110,7 +113,9 @@ jobs:
           git push origin "${{ steps.version.outputs.VERSION_TAG }}"
 
       - name: Notify via Telegram
-        if: always() && secrets.TELEGRAM_BOT_TOKEN != ''
+        if: always() && env.HAS_TELEGRAM == 'true'
+        env:
+          HAS_TELEGRAM: ${{ secrets.TELEGRAM_BOT_TOKEN != '' }}
         run: |
           if [ "${{ job.status }}" == "success" ]; then
             STATUS="Deploy Exitoso"
