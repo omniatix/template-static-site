@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Welcome - Site Template</title>
+    <meta name="description" content="Static website template powered by Site Factory">
+
+    <!-- Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+
+    <!-- Styles -->
+    <link rel="stylesheet" href="css/variables.css">
+    <link rel="stylesheet" href="css/styles.css">
+    <link rel="stylesheet" href="css/components.css">
+</head>
+<body>
+    <header class="header">
+        <div class="container">
+            <nav class="nav">
+                <a href="/" class="logo">
+                    <img src="assets/logo.svg" alt="Logo" height="32">
+                </a>
+                <div class="nav-links">
+                    <a href="/" class="nav-link active">Home</a>
+                    <a href="/about.html" class="nav-link">About</a>
+                    <a href="/contact.html" class="nav-link">Contact</a>
+                </div>
+            </nav>
+        </div>
+    </header>
+
+    <main>
+        <section class="hero">
+            <div class="container">
+                <h1 class="hero-title">Welcome to Your New Site</h1>
+                <p class="hero-description">
+                    This is a placeholder page. Edit the content in <code>src/index.html</code>
+                    to customize your website.
+                </p>
+                <div class="hero-actions">
+                    <a href="#features" class="btn btn-primary">Get Started</a>
+                    <a href="/contact.html" class="btn btn-secondary">Contact Us</a>
+                </div>
+            </div>
+        </section>
+
+        <section id="features" class="section">
+            <div class="container">
+                <h2 class="section-title">Features</h2>
+                <div class="features-grid">
+                    <div class="feature-card">
+                        <h3>Fast Deployment</h3>
+                        <p>Automated CI/CD pipeline deploys your changes in minutes.</p>
+                    </div>
+                    <div class="feature-card">
+                        <h3>Kubernetes Powered</h3>
+                        <p>Runs on Kubernetes for high availability and scalability.</p>
+                    </div>
+                    <div class="feature-card">
+                        <h3>CDN Ready</h3>
+                        <p>Cloudflare integration for global content delivery.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer class="footer">
+        <div class="container">
+            <p>&copy; <span id="year"></span> Your Company. All rights reserved.</p>
+            <p>Powered by <a href="https://github.com/omniatix/site-factory">Site Factory</a></p>
+        </div>
+    </footer>
+
+    <script>
+        document.getElementById('year').textContent = new Date().getFullYear();
+    </script>
+</body>
+</html>

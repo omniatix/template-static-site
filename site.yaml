@@ -1,0 +1,39 @@
+apiVersion: sitefactory.omniatix.com/v1
+kind: SiteConfig
+
+metadata:
+  name: "SITE_NAME_PLACEHOLDER"
+  displayName: "Site Display Name"
+
+spec:
+  type: "static"
+
+  domain:
+    primary: "DOMAIN_PLACEHOLDER"
+    aliases:
+      - "WWW_DOMAIN_PLACEHOLDER"
+
+  kubernetes:
+    namespace: "NAMESPACE_PLACEHOLDER"
+    replicas: 2
+    resources:
+      limits:
+        memory: "128Mi"
+        cpu: "500m"
+      requests:
+        memory: "64Mi"
+        cpu: "100m"
+
+  cloudflare:
+    enabled: false
+    zoneId: "${CLOUDFLARE_ZONE_ID}"
+    purgeOnDeploy: true
+
+  notifications:
+    telegram:
+      enabled: false
+      chatId: "${TELEGRAM_CHAT_ID}"
+
+  build:
+    dockerfile: "Dockerfile"
+    context: "."
